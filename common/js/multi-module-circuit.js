@@ -1,0 +1,22 @@
+/* Shared multi-module circuit geometry, from the original dial fan SVG. */
+(()=>{'use strict';
+ const W=1440,H=740,ns='http://www.w3.org/2000/svg',assets=new URL('../../assets/images/',document.currentScript.src);
+ const parts=Object.freeze({breadboard:Object.freeze({x:1070-426.667,y:65,width:426.667,height:640,source:'breadboard.png',opacity:.62}),board:Object.freeze({x:1400-446.492,y:85,width:446.492,height:600,source:'OrangeBoard.png',opacity:1})});
+ const rails=Object.freeze([['plus-in',698.333,129],['minus-in',716.25,129],['plus-1',698.333,273.125],['minus-1',716.25,273.125],['plus-2',698.333,584.375],['minus-2',716.25,584.375]].map(([name,x,y])=>Object.freeze({name,x:(x-parts.breadboard.x)/parts.breadboard.width,y:(y-parts.breadboard.y)/parts.breadboard.height})));
+ const powerConnections=Object.freeze([{group:1,fromRole:'board',from:'5V',toRole:'breadboard',to:'plus-in',text:'5V → +',color:'#e34848',route:{via:[{x:920,y:'start'},{x:920,y:30},{x:'end',y:30}]}},
+ {group:1,fromRole:'board',from:'GND',toRole:'breadboard',to:'minus-in',text:'GND → −',color:'#39475a',route:{via:[{x:904,y:'start'},{x:904,y:80},{x:'end',y:80}]}}]);
+
+ // Horizontal layout. Hole centers are measured in the original 1536×1024 breadboard image; pairs share X.
+ const horizontalParts=Object.freeze({board:Object.freeze({x:880,y:190,width:550,height:550*1082/1454,source:'OrangeBoard.png',rotation:0}),breadboard:Object.freeze({x:430,y:640,width:650,height:650*57/600,source:'breadboard.png',rotation:0,crop:[20,44,600,57]})});
+ const pairedRails=Object.freeze([['in',1376.8],['1',194],['2',413.7]].flatMap(([id,x])=>[['plus',192.6],['minus',150.5]].map(([rail,y])=>Object.freeze({name:rail+'-'+id,x:((x+(id!=='in'&&rail==='plus'?(413.7-194)/5:0))/1536*640-20)/600,y:(y/1024*426.667-44)/57}))));
+ const powerLabels=Object.freeze({board:Object.freeze({plus:'+ → 5V',minus:'− → GND'}),module:Object.freeze({plus:'VCC → +',minus:'GND → −'})});
+ const horizontal=Object.freeze({parts:horizontalParts,pins:pairedRails,sharedPowerLabels:'by-type',moduleLabelInsets:{right:.34},labelInsets:{},powerConnections:[
+ {group:1,fromRole:'board',from:'5V',toRole:'breadboard',to:'plus-in',color:'#e34848',label:{placement:'outside'},route:{via:[{x:'start',y:'end'}]}},
+ {group:1,fromRole:'board',from:'GND',toRole:'breadboard',to:'minus-in',color:'#39475a',label:{placement:'outside'},route:{via:[{x:'start',y:'end'}]}}
+ ]});
+ function svgImage(key,local=false){const p=parts[key],el=document.createElementNS(ns,'image');el.setAttribute('href',new URL(p.source,assets).href);el.setAttribute('width',p.height);el.setAttribute('height',p.width);el.setAttribute('transform','translate('+(local?p.width:p.x+p.width)+' '+(local?0:p.y)+') rotate(90)');el.setAttribute('opacity',p.opacity);el.setAttribute('aria-label',key==='board'?'OrangeBoard':'세로 브레드보드');return el;}
+ function localImage(key,overrides={}){const p=overrides[key]||parts[key],svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+p.width+' '+p.height);svg.setAttribute('width','100%');svg.setAttribute('height','100%');if(p.crop){const img=document.createElementNS(ns,'image');svg.setAttribute('viewBox',p.crop.join(' '));img.setAttribute('href',new URL(p.source,assets).href);img.setAttribute('width',640);img.setAttribute('height',426.667);svg.append(img);}else if(p.rotation===0){const img=document.createElementNS(ns,'image');img.setAttribute('href',new URL(p.source,assets).href);img.setAttribute('width',p.width);img.setAttribute('height',p.height);svg.append(img);}else svg.append(svgImage(key,true));return svg;}
+ function frame(workspace){const scale=Math.min(workspace.clientWidth/W,workspace.clientHeight/H);return{scale,x:(workspace.clientWidth-W*scale)/2,y:(workspace.clientHeight-H*scale)/2};}
+ function fit(workspace,overrides={}){const {scale,x:dx,y:dy}=frame(workspace);for(const [key,p] of Object.entries({...parts,...overrides})){const el=workspace.querySelector('#'+key);Object.assign(el.style,{left:dx+p.x*scale+'px',top:dy+p.y*scale+'px',width:p.width*scale+'px',height:p.height*scale+'px'});}return scale;}
+ window.MultiModuleCircuit=Object.freeze({parts,rails,powerConnections,horizontal,powerLabels,svgImage,localImage,fit,frame,rotatePins:pins=>pins.map(p=>({...p,x:1-p.y,y:p.x})),mountSvg(svg){const group=svg.querySelector('[data-common-circuit-parts]');group.replaceChildren(svgImage('breadboard'),svgImage('board'));}});
+})();
