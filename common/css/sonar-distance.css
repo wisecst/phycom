@@ -1,0 +1,23 @@
+
+.sonar-distance-demo{background:#f2f9ff;border:2px solid #afcce1;border-radius:16px;padding:16px;color:#173f63}
+.sonar-distance-face{display:grid;grid-template-columns:clamp(68px,22%,130px) minmax(55px,1fr) auto;align-items:center;gap:12px}
+.sonar-distance-face>img{width:100%;height:100px;object-fit:contain}
+.sonar-distance-track{position:relative;height:68px;--hand:58px}
+.sonar-distance-line{position:absolute;left:0;top:50%;height:4px;border-radius:9px;background:#3295ad;width:calc((100% - var(--hand)) * var(--sonar-travel,.5) + 8px)}
+.sonar-distance-hand{position:absolute;width:var(--hand);left:calc((100% - var(--hand))*var(--sonar-travel,.5));top:50%;transform:translateY(-50%)}
+.sonar-distance-hand svg{display:block;width:100%;height:auto;fill:#ffd797;stroke:#89551f;stroke-width:2.4;stroke-linejoin:round}
+.sonar-distance-hand .ultra-palm-crease{fill:none;stroke:#a66535;stroke-linecap:round}
+.sonar-distance-face .sonar-distance-bubble{background:#e2f4ff;color:#173f63;border:2px solid #82b5ce;border-radius:12px;font-size:38px;font-weight:900;min-width:116px;padding:6px 9px;margin:0;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* The tail points to the speaker below, not the hand in the middle. */
+.sonar-distance-speaker{display:grid;justify-items:center;gap:10px;margin:0}
+.sonar-distance-speaker>img{width:60px;height:58px;object-fit:contain}
+.sonar-distance-speaker .sonar-distance-bubble:before{left:50%;right:auto;top:100%;transform:translateX(-50%);border-width:8px;border-color:#82b5ce transparent transparent}
+.sonar-distance-speaker .sonar-distance-bubble:after{content:"";position:absolute;left:50%;top:calc(100% - 2px);transform:translateX(-50%);border:8px solid transparent;border-top-color:#e2f4ff}
+.sonar-distance-demo>label{display:grid;gap:5px;margin:10px 0 0;font-size:21px;font-weight:650}
+.sonar-distance-demo input{width:100%;margin:0}
+.sonar-distance-demo[data-compact]{padding:12px}
+.sonar-distance-demo[data-compact] .sonar-distance-face{gap:10px;grid-template-columns:minmax(80px,29%) minmax(62px,1fr) auto}
+.sonar-distance-demo[data-compact] .sonar-distance-face>img{height:140px;max-height:max(54px,calc(var(--scarecrow-check-limit,230px) - 60px))}
+.sonar-distance-demo[data-compact] .sonar-distance-track{--hand:52px;height:77px}
+.sonar-distance-demo[data-compact] .sonar-distance-bubble{font-size:42px;line-height:1.05;min-width:132px;padding:8px 11px}
+.sonar-distance-demo[data-compact] .sonar-distance-speaker>img{width:55px;height:54px}
