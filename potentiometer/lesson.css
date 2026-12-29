@@ -1,0 +1,190 @@
+.pot-lesson .pot-data{color:#ad1caa}.pot-dial{width:200px;height:200px;max-width:100%;margin:auto;display:grid;place-items:center}.pot-dial svg{display:block;width:100%;height:160px;touch-action:none;cursor:grab}.pot-pointer{pointer-events:none}.pot-pins h3{font-size:30px}.pot-pins svg{display:block;width:100%;height:auto}.pot-sound{width:180px;height:180px}.pot-run .pot-sound{width:170px;height:170px}
+
+.pot-photo-example{margin:10px 0;display:flex;align-items:center;gap:18px;background:white;border-radius:16px;padding:10px}.pot-photo-example svg{width:230px;height:140px;border-radius:12px}.pot-photo-example figcaption{font-size:24px;font-weight:800}.pot-lesson .device-concept-copy p{margin:10px 0;font-size:24px}.pot-lesson .device-concept-examples>p{font-size:22px}.pot-mechanism{width:100%}.pot-run:has(.pot-divider) .pot-mechanism{display:grid;grid-template-columns:220px 1fr;align-items:center;gap:20px}.pot-divider svg{width:100%;display:block;font-size:22px;fill:#284c61}.pot-divider .pot-resistance-note{font-size:18px}.pot-supply{margin:0;font-size:22px;font-weight:700}
+
+/* The two principle views share one value; execution pages keep their existing dial. */
+.pot-lesson #concept .pot-mechanism{grid-template-columns:1fr 1fr;gap:26px;align-items:start}.pot-lesson #concept .pot-mechanism h4{font-size:22px;margin:0 0 4px;text-align:center}.pot-lesson #concept .pot-rotary{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:4px}.pot-lesson #concept .pot-rotary h4{grid-column:1/-1}.pot-lesson #concept .pot-divider p{font-size:16px;text-align:center;margin:3px 0}.pot-lesson #concept .pot-note{margin:4px 0;font-size:18px;line-height:1.5}
+.pot-lesson #concept .pot-run{gap:6px}.pot-lesson #concept .pot-divider svg{font-size:20px;height:245px}
+.pot-rotary-inside{display:block;width:100%;font-size:15px;fill:#284c61;height:245px}
+/* Circuit uses the original horizontal board asset and its native pin coordinates. */
+.pot-lesson #circuit #board>.component-image{transform:none;transform-origin:50% 50%}
+
+.pot-basic-run .pot-dial { width: 100%; height: 330px; }
+.pot-basic-run .pot-dial svg { height: auto; }
+.pot-basic-run input[type="range"] { width: 100%; margin: 0; }
+.pot-lesson #volume .ec-popup[data-result="volume"] .ec-popup-card{left:12%;right:auto;width:min(780px,calc(88% - 24px));padding:18px}.pot-volume-panels{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:16px;align-items:center;width:100%;text-align:center}.pot-volume-panels .pot-dial{width:280px;height:260px}.pot-volume-panels .pot-dial svg{height:260px}.pot-volume-panels .pot-sound{height:260px;width:260px;object-fit:contain}.pot-volume-panels p{font-size:21px;margin:6px}.pot-volume-arrow{font-size:40px;color:#159b87}.pot-lesson #volume .pot-run{gap:4px}.pot-lesson #volume .ec-popup-toggle{margin-top:6px}.pot-game-result h3{font-size:24px;margin:0 0 10px}.pot-game-input{display:flex;align-items:center;gap:10px;font-size:20px}.pot-game-input .pot-dial{width:145px;height:115px;flex-shrink:0}.pot-game-input .pot-dial svg{height:115px}.pot-game-input p{font-size:18px;margin:4px}.pot-game-input input{display:block;width:100%}
+.pot-game .entry-stage{transition:none}#spaceSetup .coding-setup-extension{max-height:530px;overflow:auto}
+html[data-lesson-stage] body .pot-game:has(.ec-popup:not(.ec-pin13):not([hidden])) .entry-stage{width:calc(56% - 80px)}
+
+.pot-game-monitor{display:flex;justify-content:space-between;font-weight:800;gap:8px;flex-wrap:wrap;font-size:19px}.pot-hardware-status{color:#157c49}
+.pot-lesson #workspace #board{left:37%;top:9%}.pot-lesson #workspace #module{left:2%;top:25%}.pot-game .ec-popup:not(.ec-pin13) .ec-popup-card{width:44%;padding:18px;z-index:5;right:56px;top:112px}.pot-game-result canvas{display:block;width:100%;height:auto;background:#17163f;border-radius:10px;object-fit:contain;max-height:270px}
+
+/* Page-one reference: original module/usage images and shared dialog actions. */
+#spaceSetup [data-setup-score]{top:96px;left:10px;width:270px;height:52px;box-sizing:border-box;padding:8px 12px;font-size:26px}#spaceSetup [data-setup-score] b{font-size:26px}.pot-random-palette{position:absolute;right:24px;top:110px;font:inherit;font-size:26px;z-index:610;border:2px solid #f5a623;border-radius:10px;background:white;padding:12px;cursor:pointer;color:inherit;text-align:left}.pot-random-palette[hidden]{display:none}.pot-random-palette .ec-block{pointer-events:none}
+
+/* Reference 2: linked diagrams, one shared state table and three calculation cards. */
+#concept .pot-principle{--pot-ground-bg:#e2f1f7;--pot-output-bg:#dceef2;--pot-analog-bg:#e9e4f2;--pot-vcc-bg:#fff0d9;--pot-current-bg:#fff3d8;--pot-supply-bg:#fff0d9;--pot-total-resistance-bg:#fff3d8;width:100%;gap:18px;color:#254a61}
+#concept .pot-principle .pot-mechanism{display:grid;grid-template-columns:1.1fr .9fr 1.2fr;gap:14px;align-items:stretch}
+#concept .pot-principle .pot-rotary,#concept .pot-principle .pot-divider{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;padding:12px;border:2px solid #cbdde6;border-radius:24px;background:linear-gradient(135deg,#f5fafc,#eaf4f8)}
+#concept .pot-principle .pot-mechanism h4{margin:-4px 0 6px;padding:8px 20px;border-radius:18px;background:#dcecf3;color:#254a61;font-size:25px;text-align:center}
+#concept .pot-rotary-view{position:relative;width:100%;height:325px;display:grid;place-items:center}
+#concept .pot-principle .pot-dial{width:100%;height:325px}
+#concept .pot-principle .pot-dial svg{height:325px;cursor:default}
+#concept .pot-dial-scale{font-size:30px;font-weight:900;pointer-events:none}
+#concept .pot-dial-scale path{stroke:#3b5476;stroke-width:4;stroke-linecap:round}
+#concept .pot-dial-scale rect{fill:#fff;stroke:#a4c6e8;stroke-width:1.5}
+#concept .pot-dial-scale text{fill:#18334e}
+#concept .pot-dial-scale .active rect{fill:#0783ff;stroke:#0783ff}
+#concept .pot-dial-scale .active text{fill:#fff}
+#concept .pot-slider-scale{font-size:32px;font-weight:900}
+#concept .pot-slider-scale .active{fill:#007dff;font-weight:900;text-decoration:underline}
+#concept .pot-position-badge{margin:2px 0;padding:6px 22px;border:2px solid #b5d4e1;border-radius:22px;background:#e2f1f7;font-size:22px;font-weight:800}
+#concept .pot-divider-circuit{position:relative;min-width:0}
+#concept .pot-divider-circuit svg{display:block;width:100%;height:410px;font-size:22px;font-weight:800;fill:#142b4b}
+#concept .pot-circuit-output{box-sizing:border-box;width:100%;height:100%;display:grid;grid-template-rows:1fr 1fr;gap:6px;text-align:center}
+#concept .pot-circuit-output section{display:grid;grid-template-rows:26px 1fr;border:2px solid #a7ccd7;border-radius:10px;background:var(--pot-output-bg);overflow:hidden}#concept .pot-circuit-output section+section{border-color:#c8bdd9;background:var(--pot-analog-bg)}#concept .pot-circuit-output b{color:#254a61;padding:3px 2px;font-size:17px}
+#concept .pot-principle .pot-divider svg{height:325px;font-size:22px;width:100%;display:block}
+#concept .pot-principle .pot-divider p{font-size:15px;margin:4px 0;text-align:center}
+#concept .pot-principle .pot-value{display:inline-block;padding:3px 9px;border-radius:10px;color:var(--pot-value-color,#15243a);font-weight:900;font-variant-numeric:tabular-nums;background:var(--pot-value-bg)}
+#concept .pot-value-ground{--pot-value-bg:var(--pot-ground-bg)}#concept .pot-value-output{--pot-value-bg:var(--pot-output-bg)}#concept .pot-value-analog{--pot-value-bg:var(--pot-analog-bg);--pot-value-color:#254a61}#concept .pot-value-vcc{--pot-value-bg:var(--pot-vcc-bg)}#concept .pot-value-current{--pot-value-bg:var(--pot-current-bg)}#concept .pot-value-supply{--pot-value-bg:var(--pot-supply-bg)}#concept .pot-value-total-resistance{--pot-value-bg:var(--pot-total-resistance-bg)}
+#concept .pot-circuit-output .pot-value{font-size:29px;padding:3px;align-self:center;justify-self:center}#concept .pot-principle-calculation [data-resistance] .pot-value-output:last-child{--pot-value-bg:#147e91;--pot-value-color:#fff}#concept .pot-principle-calculation [data-analog] .pot-value-analog{--pot-value-bg:#2864b2;--pot-value-color:#fff}
+#concept .pot-principle-footer{width:100%;min-height:210px}
+#concept .pot-principle-calculation:not([hidden]){display:grid;grid-template-columns:1.05fr 1.15fr 1.15fr;gap:14px;width:100%;height:210px;text-align:center}
+#concept .pot-principle-calculation>section{border:2px solid #cbdde6;border-radius:18px;overflow:hidden;background:#fff}
+#concept .pot-principle-calculation h4{margin:0;padding:7px 6px;font-size:23px;background:var(--pot-current-bg);color:#14243d}
+#concept .pot-principle-calculation>section:nth-child(2) h4{background:var(--pot-output-bg)}#concept .pot-principle-calculation>section:nth-child(3) h4{background:var(--pot-analog-bg)}
+#concept .pot-principle-calculation p{margin:16px 0 0;font-size:31px;line-height:1.2;font-weight:900;color:#14243d;white-space:nowrap}
+#concept .pot-principle-calculation .pot-ohm-law{margin:7px 0 0;font-size:21px;font-weight:700}
+#concept .pot-principle-calculation .pot-ohm-law strong{font-weight:900}
+#concept .pot-principle-calculation [data-output]{font-size:22px;margin-top:12px}
+#concept .pot-principle-calculation small{display:block;margin:9px 0;font-size:16px;color:#3e5875}
+#concept .pot-principle-calculation [data-current]{margin-top:3px}
+#concept .pot-principle-calculation .pot-ohm-law+small{margin-top:3px;font-size:15px;line-height:1.1}
+#concept .pot-fraction{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.05;margin:0 4px}
+#concept .pot-fraction>span{padding:1px 7px}
+#concept .pot-fraction>span:first-child{border-bottom:2px solid currentColor}
+#concept .pot-total-arrow-label{font-size:24px;font-weight:900;fill:#233e65}
+
+/* Bright, projection-friendly palette for the page-one principle popup only. */
+.pot-lesson #concept .pot-principle{--pot-ground-bg:#edf7fc;--pot-output-bg:#def5ee;--pot-analog-bg:#e7f1ff;--pot-vcc-bg:#fff3de;--pot-current-bg:#fff5dc;--pot-supply-bg:#fff3de;--pot-total-resistance-bg:#fff5dc}
+.pot-lesson #concept .pot-principle-heading{background:#f2f8ff}
+.pot-lesson #concept .pot-principle-heading h3{background:#dbeeff;color:#124676;box-shadow:inset 0 0 0 2px #afd2f0}
+.pot-lesson #concept .pot-principle :is(.pot-rotary,.pot-divider){background:linear-gradient(145deg,#fff,#f1f8fd);border-color:#bfd8e8}
+.pot-lesson #concept .pot-principle .pot-mechanism h4{background:#e3f2fb;color:#164561}
+.pot-lesson #concept .pot-principle .pot-dial-scale .active rect{fill:#d6edff;stroke:#1b6ab0;stroke-width:2.5px}
+.pot-lesson #concept .pot-principle .pot-dial-scale .active text{fill:#124676}
+.pot-lesson #concept .pot-principle .pot-slider-scale .active{fill:#165b9b}
+.pot-lesson #concept .pot-principle #pot-knob-face stop:nth-child(1){stop-color:#fbfdff}
+.pot-lesson #concept .pot-principle #pot-knob-face stop:nth-child(2){stop-color:#e3eef6}
+.pot-lesson #concept .pot-principle #pot-knob-face stop:nth-child(3){stop-color:#bfd5e8}
+.pot-lesson #concept .pot-principle #pot-knob-face stop:nth-child(4){stop-color:#a4c1d9}
+.pot-lesson #concept .pot-principle #pot-knob-metal stop:nth-child(2){stop-color:#d0e1ec}
+.pot-lesson #concept .pot-principle .pot-grip{stroke:#7297b6}
+.pot-lesson #concept .pot-principle .pot-rotary .pot-pointer path:nth-child(2){stroke:#68b8ef}
+.pot-lesson #concept .pot-principle .pot-divider rect[fill="#454e5c"]{fill:#a8bfd2}
+.pot-lesson #concept .pot-principle #pot-slider-blue stop:nth-child(1){stop-color:#bce9ff}
+.pot-lesson #concept .pot-principle #pot-slider-blue stop:nth-child(2){stop-color:#55a6e5}
+.pot-lesson #concept .pot-principle .pot-circuit-output section{border-color:#9bc9c2}
+.pot-lesson #concept .pot-principle .pot-circuit-output section+section{border-color:#a7c7ec}
+.pot-lesson #concept .pot-principle .pot-value-output{--pot-value-color:#0b5549}
+.pot-lesson #concept .pot-principle .pot-value-analog{--pot-value-color:#154f8c}
+.pot-lesson #concept .pot-principle-calculation [data-resistance] .pot-value-output:last-child{--pot-value-bg:#c2eddf;--pot-value-color:#0b5549}
+.pot-lesson #concept .pot-principle-calculation [data-analog] .pot-value-analog{--pot-value-bg:#ccE4ff;--pot-value-color:#154f8c}
+.pot-lesson #concept .pot-principle-summary h4{background:#deeffb;color:#124676;box-shadow:inset 0 0 0 2px #b1d4ea}
+
+
+/* Dual-form potentiometer pin popup: projection-readable hierarchy. */
+/* Match the rounded Jua typeface already used by this module's main concept screen. */
+
+/* Moon assignment pages use the established setup and Entry stage. */
+#moonSetup .coding-setup-costumes{max-height:530px;overflow:auto}
+.pot-moon-scene{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#252454;width:100%}
+.pot-moon-example{display:block;flex:1;min-height:0;width:100%;height:0;border-radius:14px;background:#252454}
+#moonCode .ec-popup:not(.ec-pin13)[data-result="moon"] .ec-popup-card{bottom:12px;padding:6px 10px;display:flex;flex-direction:column}
+#moonCode .ec-popup:not(.ec-pin13)[data-result="moon"] .ec-popup-content{flex:1;min-height:0}
+#moonCode .pot-moon-result{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:stretch;width:100%;height:100%;min-height:0}
+.pot-moon-input{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;min-width:0;min-height:0}
+.pot-moon-input>[data-dial]{min-height:0}
+.pot-moon-result .pot-dial{width:100%;height:100%}.pot-moon-result .pot-dial svg{height:100%}
+.pot-moon-input>label{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:4px 8px;width:100%;font-size:22px;white-space:nowrap}.pot-moon-input>label b{display:inline;font-size:28px}.pot-moon-result input{display:block;grid-column:1/-1;grid-row:2;width:100%;margin:0}
+.pot-moon-output{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;min-width:0;min-height:0}
+.pot-moon-output .pot-moon-scene{display:block;width:100%;height:100%;min-height:0;aspect-ratio:auto}
+.pot-moon-readouts{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;gap:4px;font-size:18px;white-space:nowrap}
+.pot-moon-readouts span{padding:3px 6px;border-radius:8px;background:#edf4ff}
+.pot-moon-student-image[data-example="conditions"] img{clip-path:polygon(0 0,100% 0,100% 26%,45% 26%,45% 100%,0 100%)}
+
+.pot-volume-explanation{font-size:24px;line-height:1.35}.pot-volume-explanation h3{font-size:32px;margin:0 0 12px}.pot-volume-explanation p{margin:10px 0;font-weight:700}.pot-volume-explanation>svg{display:block;width:85%;max-height:140px;margin:4px auto}.pot-volume-explanation svg text{font-size:22px;fill:#244153}.pot-volume-explanation .ec-comparison{display:block;width:max-content;max-width:100%;margin:0 auto;zoom:.78}.pot-costume-map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.pot-costume-map>div{display:flex;flex-direction:column;align-items:center;gap:3px}.pot-costume-map img{width:76px;height:76px;object-fit:contain}.pot-costume-map b,.pot-costume-map strong{font-size:24px}.pot-costume-map span{color:#168b7c}
+
+/* The assignment opens on the same sky and vertical coordinate list as the guide. */
+#moonExamples[hidden],#moonExamples .pot-moon-question[hidden]{display:none}
+#moonGuide .pot-moon-task{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+#moonGuide .pot-moon-task-heading{display:flex;align-items:center;gap:15px;min-width:0;white-space:nowrap}
+#moonGuide .pot-moon-task-heading h3{margin:0;font-size:32px}
+#moonGuide .pot-moon-task-heading p{margin:0;display:flex;align-items:center;gap:8px;font-size:26px;font-weight:750}
+#moonGuide .pot-moon-conversion span:not([aria-hidden]){padding:3px 7px;border-radius:8px}
+#moonGuide .pot-moon-a0{background:#dceeff;color:#174d84}
+#moonGuide .pot-moon-shape-range{background:#fff0c5;color:#744200}
+#moonGuide .pot-moon-shape-store{background:#e2f3e8;color:#205f40}
+#moonGuide [data-guide-question],#moonExamples .pot-moon-question{font-size:46px;font-weight:900;line-height:1.12;word-break:keep-all}
+#moonGuide .pot-moon-observation{flex-basis:110px}
+#moonGuide[data-revealed="true"] .pot-moon-observation{flex-basis:135px}
+#moonGuide :is(.pot-moon-demo-task,[data-moon-demo-body],[data-moon-guide-demo-sky],.pot-moon-reveal)[hidden]{display:none}
+#moonGuide .pot-moon-guide-dial{flex:0 0 110px;align-self:stretch;display:grid;place-items:center;overflow:hidden}
+#moonGuide .pot-moon-guide-dial .pot-dial{width:110px;height:85px}
+#moonGuide .pot-moon-guide-dial svg{width:100%;height:100%;cursor:default}
+#moonGuide [data-moon-demo-body]{transition:transform .17s ease-out}
+#moonGuide [data-guide-start]{stroke:#252454;stroke-width:2px;paint-order:stroke fill}
+#moonGuide .pot-moon-demo-task{height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #b4cae5;border-radius:14px;padding:6px 14px;background:#f5f9ff}
+#moonGuide .pot-moon-demo-task p{flex:1;font-size:42px;font-weight:900;line-height:1.12;word-break:keep-all}
+#moonGuide .pot-moon-demo-actions{display:grid;gap:5px}
+#moonGuide .pot-moon-demo-task button{border:1px solid #8eaccc;border-radius:8px;padding:4px 12px;background:#fff;color:#17375e;font-family:inherit;font-size:23px;font-weight:800;line-height:1.15;white-space:nowrap;cursor:pointer}
+#moonGuide .pot-moon-demo-task button[data-moon-rule]{background:#195eac;color:#fff;border-color:#195eac;font-size:25px}
+@media (prefers-reduced-motion:reduce){#moonGuide [data-moon-demo-body]{transition:none}}
+#moonExamples{position:absolute;z-index:35;inset:0;padding:28px 38px;background:#18365380;box-sizing:border-box;display:grid;place-items:center;color:#17375e}
+.pot-moon-examples-card{width:min(1120px,100%);height:100%;max-height:730px;box-sizing:border-box;min-height:0;padding:18px 24px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;border:2px solid #aac3dc;border-radius:22px;background:#f5faff;box-shadow:0 14px 40px #12294150}
+.pot-moon-examples-card>header{display:flex;justify-content:space-between;align-items:center}
+.pot-moon-examples-card>header h3{margin:0;font-size:36px}
+.pot-moon-examples-card>header button,.pot-moon-example-footer button{flex:none;padding:7px 16px;border:2px solid #b2cee9;border-radius:10px;background:white;color:#17375e;font-size:26px;font-weight:850;cursor:pointer}
+#moonExamples .pot-moon-comparison{min-height:0}
+#moonExamples .pot-moon-comparison h4{font-size:28px;margin:0}
+.pot-moon-example-footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:70px}
+#moonExamples .pot-moon-question{flex:1;margin:0;padding:11px 15px}
+
+/* The explanation owns its code excerpt, so the editing workspace never shrinks. */
+.pot-volume-explanation[data-explanation]:not([data-explanation="volume-alternative"]){display:grid;justify-items:center;text-align:center;gap:10px}
+.pot-volume-explanation .pot-volume-focus,.pot-volume-explanation .pot-volume-value{max-width:100%;overflow:auto}
+.pot-volume-explanation .pot-volume-focus{margin:0 auto 4px;padding:4px 12px 8px}
+.pot-volume-explanation :is(.pot-volume-focus,.pot-volume-value) .ec-script{margin:0}
+.pot-volume-explanation[data-explanation]:not([data-explanation="volume-alternative"]) h3,.pot-volume-explanation[data-explanation]:not([data-explanation="volume-alternative"]) p{margin:0}
+.pot-volume-explanation[data-explanation]:not([data-explanation="volume-alternative"]) h3{font-size:34px}
+.pot-volume-explanation[data-explanation]:not([data-explanation="volume-alternative"]) p{font-size:26px}
+.pot-volume-explanation .pot-costume-map{width:min(900px,100%)}
+.pot-volume-explanation .pot-costume-map b{font-size:34px;line-height:1.1}
+.pot-volume-explanation .pot-volume-value:empty{display:none}
+
+/* Compare paired values first; reveal the calculation without a second scroll area. */
+.pot-volume-scale{width:min(1130px,100%)}
+.pot-volume-pairs{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:30px;font-weight:800;color:#124b44}
+.pot-volume-pairs th{width:17.857%;box-sizing:border-box;padding-inline:0;white-space:nowrap;font-size:25px}
+.pot-volume-pairs :is(th,td){height:40px;padding-block:0;text-align:center}
+.pot-volume-row>*{background:transparent;color:#fff}
+.pot-volume-variable-chip,.pot-volume-number-chip{display:inline-grid;place-items:center;box-sizing:border-box;vertical-align:middle;height:36px;background:#a1429b;background:color-mix(in srgb,var(--pot-volume-variable) 55%,#451044);color:#fff;font-weight:900}
+.pot-volume-variable-chip{padding-inline:16px;border-radius:999px;box-shadow:inset 0 -2px #0003}
+.pot-volume-number-chip{width:52px;border-radius:9px;font-size:30px}
+.pot-shape-row>*{background:#e6effd;color:#274e7d}
+.pot-volume-pairs :is(.pot-volume-row,.pot-shape-row)>:first-child{border-radius:9px 0 0 9px}
+.pot-volume-pairs :is(.pot-volume-row,.pot-shape-row)>:last-child{border-radius:0 9px 9px 0}
+.pot-volume-shapes img{display:block;width:60px;height:54px;object-fit:contain;margin:2px auto}
+.pot-volume-discovery,.pot-volume-relation,.pot-volume-formula{padding:5px 16px;border-radius:9px;background:#e6effd;color:#173e69}
+
+.pot-volume-range-graphic{display:block;width:100%;height:84px}
+.pot-volume-explanation[data-explanation] .pot-volume-range-note{font-size:23px}
+.pot-volume-pairs td{font-size:34px}
+.pot-volume-explanation[data-explanation] :is(.pot-volume-discovery,.pot-volume-relation,.pot-volume-formula){font-size:31px}
+
+
+.pot-volume-shapes td{position:relative}
+.pot-volume-connected img{transform:translateX(-37px)}
+.pot-volume-link{position:absolute;left:50%;top:0;width:24px;height:100%;transform:translateX(-50%);overflow:visible;color:#854a00}
+.pot-volume-bump{position:absolute;left:calc(50% + 17px);top:50%;transform:translateY(-50%);border-radius:7px;padding:2px 7px;background:#ffefad;color:#674000;font-size:30px;font-weight:900;line-height:1.12;white-space:nowrap}
+.pot-volume-explanation .pot-volume-range-graphic text{font-size:30px;font-weight:900;fill:#173646}

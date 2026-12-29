@@ -1,0 +1,72 @@
+/* Finished project above the two source examples, using the original block renderer geometry. */
+.dial-code-source{position:fixed;inset:0 auto auto -200vw;width:1600px!important;height:900px!important;opacity:0;visibility:hidden!important;pointer-events:none!important;}
+.dial-code-comparison{position:relative;height:100%;min-height:0;overflow:auto;pointer-events:auto;padding:clamp(7px,1.05vw,14px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;background:#eff6ff;container-type:inline-size;}
+.dial-code-comparison[hidden]{display:none}
+.dial-code-header{padding-right:135px;}
+.dial-code-header h3{margin:0;color:#113665;font-size:clamp(17px,2vw,29px);line-height:1.15;font-weight:900;word-break:keep-all;}
+.dial-code-header p{margin:2px 0 0;color:#334b68;font-size:clamp(12px,1.15vw,16px);line-height:1.3;font-weight:650;word-break:keep-all;}
+.dial-code-grid{display:grid;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.17fr) minmax(0,1fr);column-gap:14px;row-gap:30px;}
+.dial-code-card{--dial-edge:#bad0ea;min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;background:#fff;border:1.5px solid var(--dial-edge);border-radius:11px;}
+.dial-code-card[data-dial-card="project"]{--dial-edge:#5294ce;grid-column:1/-1;}
+.dial-code-card .dial-code-card-head{grid-row:1;background:#e3efff;padding:clamp(4px,.57vw,8px) clamp(7px,.8vw,12px);color:#143965;}
+.dial-code-card .dial-code-card-head small{display:block;margin:0;color:#365f8a;font-weight:750;font-size:clamp(10px,1vw,14px);line-height:1.15;}
+.dial-code-card .dial-code-card-head h4{margin:2px 0;font-size:clamp(13px,1.42vw,20px);line-height:1.1;font-weight:900;word-break:keep-all;}
+.dial-code-card[data-dial-card="project"] h4{font-size:clamp(16px,1.68vw,24px);}
+.dial-code-caption{margin:2px 0 0;line-height:1.15;font-size:clamp(10px,1.02vw,14px);color:#183257;word-break:keep-all;font-weight:700;}
+.dial-code-card [data-dial-origin="a"]{--dial-color:#f1a317}
+.dial-code-card [data-dial-origin="b"]{--dial-color:#1398d3}
+.dial-code-card [data-dial-origin="c"]{--dial-color:#9273e5}
+.dial-code-card [data-dial-origin="d"]{--dial-color:#279262}
+.dial-code-window{grid-row:2;position:relative;min-height:0;overflow:visible;}
+.dial-code-window p{margin:8px;color:#405877;font-size:14px;}
+.dial-code-stack{width:max-content;display:grid;gap:12px;padding:4px;transform-origin:top left;margin:0;position:absolute;top:2px;left:25px;}
+.dial-code-card[data-dial-card="project"] .dial-code-stack{left:max(12px,calc((100% - var(--dial-stack-width,75%))/2));}
+.dial-code-card[data-dial-card="servo-motor"] .dial-code-stack{grid-template-columns:repeat(2,max-content);row-gap:10px;}
+.dial-code-card[data-dial-card="servo-motor"] .dial-code-stack .ec-script:first-child{grid-column:1/-1}
+.dial-code-stack .ec-script{display:flex;position:static;margin:0;align-items:flex-start;}
+.dial-code-stack .ec-block[data-dial-origin]>.ec-silhouette>path{stroke:var(--dial-color)!important;stroke-width:5px!important;paint-order:stroke fill;}
+.dial-code-arrows{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;}
+@container (max-width:929px){
+  .dial-code-comparison{grid-template-rows:auto auto}
+  .dial-code-grid{grid-template-rows:auto auto;row-gap:10px}
+  .dial-code-window{height:var(--dial-stack-height,48px)}
+  .dial-code-stack{left:11px}
+}
+@container (max-width:540px){
+  .dial-code-grid{grid-template-columns:minmax(0,1fr)}
+  .dial-code-header h3{padding-right:115px}
+  .dial-code-header{padding-right:0}
+}
+
+/* Presentation legibility: keep the lower arrow tracks out of card titles. */
+.dial-code-header h3:focus{outline:none}
+.dial-code-card:is([data-dial-card="potentiometer"],[data-dial-card="ultrasonic"]) .dial-code-card-head{padding-left:24px}
+.dial-code-comparison[data-dial-case="potentiometer"] .dial-code-grid{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}
+@container (max-width:540px){.dial-code-comparison[data-dial-case="potentiometer"] .dial-code-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Fixed code previews: no interactive lesson frame or stage controls. */
+.dial-code-header,.dial-code-header h3{padding-right:0}
+.training-code-example{grid-template-rows:auto minmax(0,1fr)}
+.training-code-example .dial-code-window{height:auto;overflow:auto;scrollbar-gutter:stable}
+.training-code-example .dial-code-window::after{content:"";display:block;height:var(--dial-stack-height,0px)}
+.training-code-example .dial-code-stack{left:max(8px,calc((100% - var(--dial-stack-width,75%))/2))}
+
+.training-code-compare{grid-template-rows:minmax(0,1fr)}
+@media (max-width:900px){.training-code-compare{grid-template-rows:auto}}
+
+.entry-top-actions .entry-compare-btn[hidden]{display:none!important}
+.entry-top-actions .entry-compare-btn{margin-left:8px;white-space:nowrap;color:#13568b;background:#e5f3ff;border:1px solid #9ec5e5;border-radius:8px}
+.project-code-comparison-host{position:absolute;inset:3px 12px 4px;min-height:0}
+.project-code-comparison-host .dial-code-comparison{box-sizing:border-box;height:100%;border-radius:10px}
+.entry-stage[data-showing-comparison] .entry-program{display:none!important}
+
+/* Dial: the example pair takes the live result card's place, not the code workspace. */
+.dial-examples-overlay{position:absolute;left:var(--examples-x);top:var(--examples-y);width:var(--examples-width);height:var(--examples-height);box-sizing:border-box;z-index:600;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:12px;padding:7px;background:#f0f6fc;border:3px solid #4d7184;border-radius:18px;box-shadow:0 8px 24px #183a4b40}
+.dial-examples-overlay .dial-code-card[data-dial-card="potentiometer"]{--dial-edge:#e7b562;--example-band:#fff1cd;--example-ink:#693f00}
+.dial-examples-overlay .dial-code-card[data-dial-card="servo-motor"]{--dial-edge:#7ebddf;--example-band:#e1f3ff;--example-ink:#164b76}
+.dial-examples-overlay .dial-example-caption{min-width:0;margin:0;padding:7px 9px;color:var(--example-ink);background:var(--example-band);font-size:clamp(15px,1.35vw,21px);white-space:nowrap;font-weight:800;line-height:1.2;text-align:center}
+.dial-examples-overlay .dial-code-card[data-dial-card="servo-motor"] .dial-code-stack{grid-template-columns:max-content}
+.entry-top-actions .entry-compare-btn[aria-expanded]{color:#164b76!important}
+
+.dial-inline-arrows{position:absolute;inset:0;width:100%;height:100%;z-index:601;pointer-events:none;overflow:hidden}
+.dial-inline-arrows path{fill:none;stroke-linecap:round;stroke-linejoin:round}

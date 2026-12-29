@@ -1,0 +1,7 @@
+.triad-score{display:block;width:100%;height:auto;margin:0 auto}
+.triad-score .staff-line{stroke:#687f8d;stroke-width:2}
+.triad-score .triad-note{fill:#243447;stroke:#243447}
+.triad-score .note-halo{fill:transparent;stroke:none}
+.triad-score .note-label{stroke:none;font-size:48px;font-weight:900}
+.triad-score .playing{fill:#c34100;stroke:#c34100}
+.triad-score .playing .note-halo{fill:#ffda59;stroke:#e5ab16;stroke-width:3}
